@@ -1,4 +1,4 @@
-* [Architecture](Architecture)
+* [[Architecture]]
 * Test data
     * bulk imports:
         * [URLs of all COLORE ontologies](https://gist.github.com/2204887)
