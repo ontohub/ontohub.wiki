@@ -1,5 +1,5 @@
 * [[Architecture]]
-* [[IRIs]]
+* [[IRIs|IRI naming scheme]]
 * [[Versioning]]
 * Test data
     * bulk imports:
