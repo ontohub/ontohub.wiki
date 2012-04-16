@@ -12,6 +12,13 @@
 6. Continue the steps until ended
 7. Move setup[...].sh file to the Desktop
 8. Open the Terminal (Applications > Utilities)
-9. Type in two commands "cd Desktop" and "./setup\ git\ PATH\ for\ non-terminal\ programs.sh"
+9. Type in two commands
+`cd Desktop`
+`./setup\ git\ PATH\ for\ non-terminal\ programs.sh`
 10. Log out of your OSX session
 11. Log in again
+
+## Install RVM
+`bash -s stable < <(curl -s https://raw.github.com/wayneeseguin/rvm/master/binscripts/rvm-installer)`
+`source ~/.bashrc`
+
