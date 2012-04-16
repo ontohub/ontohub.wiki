@@ -1,0 +1,17 @@
+## Install Gcc
+1. Insert the Mac OSX Snow Leopard DVD
+2. Open the Optional Software folder
+3. Install XCode by clicking on the icon 
+
+## Install Git
+1. Visit the web page http://code.google.com/p/git-osx-installer/
+2. Download the Git installer image
+3. Double-click the image file (git-[...].dmg)
+4. Double-click the Git virtual drive (white icon on desktop)
+5. Double-click the package file (git-[...].pkg)
+6. Continue the steps until ended
+7. Move setup[...].sh file to the Desktop
+8. Open the Terminal (Applications > Utilities)
+9. Type in two commands "cd Desktop" and "./setup\ git\ PATH\ for\ non-terminal\ programs.sh"
+10. Log out of your OSX session
+11. Log in again
