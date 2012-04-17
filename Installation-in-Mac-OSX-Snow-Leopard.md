@@ -21,15 +21,17 @@
 ## Install RVM
 1. Open the Terminal (Applications > Utilities)
 2. Type in the following commands
-`bash -s stable < <(curl -s https://raw.github.com/wayneeseguin/rvm/master/binscripts/rvm-installer)`
-`source ~/.bashrc`
-`rvm install ruby-1.9.3-p125`
+
+> bash -s stable < <(curl -s https://raw.github.com/wayneeseguin/rvm/master/binscripts/rvm-installer)<br/>
+> source ~/.bashrc<br/>
+> rvm install ruby-1.9.3-p125
 
 ## Install Ontohub
 1. Open the Terminal (Applications > Utilities)
 2. Type in the following commands
-`mkdir ~/Repositories`
-`cd ~/Repositories`
-`git clone <ontohub:uri>`
-`cd ontohub`
-`bundle install`
+
+> mkdir ~/Repositories<br/>
+> cd ~/Repositories<br/>
+> git clone &lt;ontohub:uri><br/>
+> cd ontohub<br/>
+> bundle install
