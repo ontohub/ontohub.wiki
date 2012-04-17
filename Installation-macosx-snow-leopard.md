@@ -30,3 +30,4 @@
 `cd ~/Repositories`
 `git clone <ontohub:uri>`
 `cd ontohub`
+`bundle install`
