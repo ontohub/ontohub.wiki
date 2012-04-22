@@ -1,7 +1,7 @@
 * [[Architecture]]
 * [[IRIs|IRI naming scheme]]
 * [[Versioning]]
-* [[Installation MacOSX Snow Leopard]]
+* [[Installation in Mac OSX Snow Leopard]]
 * Test data
     * bulk imports:
         * [URLs of all COLORE ontologies](https://gist.github.com/2204887)
