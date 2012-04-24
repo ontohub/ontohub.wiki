@@ -41,8 +41,18 @@
 1. Open the Terminal (Applications > Utilities)
 2. Type in the following commands
 
-> mkdir ~/Repositories<br/>
-> cd ~/Repositories<br/>
-> git clone &lt;ontohub:uri><br/>
-> cd ontohub<br/>
-> bundle install
+```bash
+mkdir ~/Repositories
+cd ~/Repositories
+git clone <ontohub:uri>
+cd ontohub
+bundle install
+rake sunspot:solr:start
+```
+
+## Install Hets
+1. Visit the web page http://www.informatik.uni-bremen.de/agbkb/forschung/formal_methods/CoFI/hets/installation_e.htm
+2. Download the Hets installer image
+3. Double-click the image file (hets-[...].dmg)
+4. Double-click the Hets virtual drive (white drive icon on desktop)
+5. Double-click the Hets installer
