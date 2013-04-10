@@ -1,6 +1,6 @@
 * [[Architecture]]
 * [[IRIs|IRI naming scheme]]
-* [[Versioning]]
+* [[Versioning]] and [[Branching]]
 * [[Installation in Mac OSX Snow Leopard]]
 * Test data
     * bulk imports:
