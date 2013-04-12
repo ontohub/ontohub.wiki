@@ -2,23 +2,23 @@
 This is our current branching scheme:
 
 * **master** is the stable branch.
-* **deployment** merges master and contains a generic capistrano confiration.
-* **staging** merges the capistrano configuration and features that are ready to be tested.
+* **deployment** merges master contains a generic capistrano confiration.
+* **staging** merges the master branch and feature branches that are ready to be tested.
 * **ontohub.org**, **staging.ontohub.org** and **spaceportal.org** are public installations of Ontohub.
 
 
 ```
                                                                
-                         +---------------+                     
-                  +----- |    master     | ------+             
-                  |      +---------------+       |             
+          +--------------+                +-------------+     +--------------+
+          |    master    | -------------> |   staging   | <-- | New Features |
+          +--------------+                +-------------+     +--------------+
                   |                              |             
-                  v                              v             
-          +--------------+                +-------------+     +--------------+
-          |  deployment  | -------------> |   staging   | <-- | New Features |
-          +--------------+                +-------------+     +--------------+
-              |       |                          |             
-              v       v                          v             
+                  v                              |             
+          +--------------+                       |             
+          |  deployment  | ----------------+     |             
+          +--------------+                 |     |             
+              |       |                    |     |             
+              v       v                    v     v             
   +-------------+  +-----------------+  +---------------------+
   | ontohub.org |  | spaceportal.org |  | staging.ontohub.org |
   +-------------+  +-----------------+  +---------------------+
