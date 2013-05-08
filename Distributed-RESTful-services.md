@@ -6,7 +6,7 @@
 
 ### Communication with Hets
  * Also stateless via wrapper
- * **Hets can store a session on disk and resume it later**
+ * **Hets can store a session on disk and resume it later** (however, often it is even faster to re-read the whole ontology. See http://trac.informatik.uni-bremen.de:8080/hets/ticket/1152)
  * Wrapper or load balancer can select suitable server that has saved session, based on ontology IRI
  * Wrapper communications with Hets?
    * Via REST
