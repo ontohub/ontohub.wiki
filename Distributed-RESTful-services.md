@@ -1,11 +1,11 @@
 ### Wrapper for RESTful services
- * providing authentication and asynchronous communication
- * stateless RESTful interface with callbacks
- * communicating with command line tools
- * Based on thin?
+ * Providing authentication and asynchronous communication
+ * Stateless RESTful interface with callbacks
+ * Communicating with command line tools
+ * Based on thin and nginx as a load balancer?
 
 ### Communication with Hets
- * also stateless via wrapper
+ * Also stateless via wrapper
  * Hets can store a session on disk and resume it later
- * loadbalancer can select suitable server that has saved session, based on ontology IRI
- * wrapper communications with Hets via REST, command line shell or RCP interface?
+ * Wrapper or load balancer can select suitable server that has saved session, based on ontology IRI
+ * Wrapper communications with Hets via REST, command line shell or RPC interface?
