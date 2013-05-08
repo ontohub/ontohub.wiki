@@ -1,4 +1,5 @@
 * [[Architecture]]
+   * [[Distributed RESTful services]]
 * [[IRIs|IRI naming scheme]]
 * [[Versioning]] and [[Branching]]
 * [[Installation in Mac OSX Snow Leopard]]
