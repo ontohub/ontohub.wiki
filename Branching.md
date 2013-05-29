@@ -1,11 +1,36 @@
+1) According to our branching model, there must be three development branches:
 
-This is our current branching scheme:
+* **master** for the stable version of the code
+* **staging** for verifying the reediness of feature release
+* **develop** for verifying if features of the current release conflict with each other
+
+2) There must be two deployment branches:
+* **ontohub.org** for the version currently deployed in the website
+* **staging.ontohub.org** for the version currently deployed in the staging website
+
+3) There must be one branch per feature implementation and bug fix composed of classifier, identifier, and description.
+
+3.1) Classifiers
+* **augmenting** for the implementation of a non-urgent feature
+* **completing** for the implementation of an urgent feature
+* **correcting** for the implementation of a non-severe bug
+* **recovering** for the implementation of a severe bug
+
+3.2) Examples
+* **augmenting134_importing_hets_library**
+* **completing122_deleting_ontologies**
+* **correcting144_displaying_no_symbol_list_for_distributed_ontologies**
+* **recovering124_displaying_ontologies**
+
+4) Ressources:
+* http://blogpro.toutantic.net/2012/01/02/another-git-branching-model/
+
+5) This is our current branching scheme:
 
 * **master** is the stable branch.
 * **deployment** merges master contains a generic capistrano confiration.
 * **staging** merges the master branch and feature branches that are ready to be tested.
 * **ontohub.org**, **staging.ontohub.org** and **spaceportal.org** are public installations of Ontohub.
-
 
 ```
                                                                
@@ -24,7 +49,3 @@ This is our current branching scheme:
   +-------------+  +-----------------+  +---------------------+
                                                                
 ```
-
-Ressources:
-* http://blogpro.toutantic.net/2012/01/02/another-git-branching-model/
-
