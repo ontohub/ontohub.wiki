@@ -1,5 +1,4 @@
 1) According to our branching model, there must be three development branches:
-
 * **master** for the stable version of the code
 * **staging** for verifying the reediness of feature release
 * **develop** for verifying if features of the current release conflict with each other
@@ -10,13 +9,13 @@
 
 3) There must be one branch per feature implementation and bug fix composed of classifier, identifier, and description.
 
-3.1) Classifiers
+Classifiers
 * **augmenting** for the implementation of a non-urgent feature
 * **completing** for the implementation of an urgent feature
 * **correcting** for the implementation of a non-severe bug
 * **recovering** for the implementation of a severe bug
 
-3.2) Examples
+Examples
 * **augmenting134_importing_hets_library**
 * **completing122_deleting_ontologies**
 * **correcting144_displaying_no_symbol_list_for_distributed_ontologies**
