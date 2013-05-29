@@ -7,7 +7,7 @@
 * **ontohub.org** for the version currently deployed in the website
 * **staging.ontohub.org** for the version currently deployed in the staging website
 
-3) There must be one branch per feature implementation and bug fix composed of classifier, identifier, and description.
+3) There must be one branch per issue. The name of the branch must be composed of a classifier, an identifier, and a description. The classifier must be chosen depending on whether the issue has been tagged with the labels **urgent**, **feature**, **severe**, and/or **bug** (see below). The identifier must be the number of the issue in Github. The description must be an action that the final user should be enable to or disabled from doing and must be inspired in the title of the issue.
 
 Classifiers
 * **augmenting** for the implementation of a non-urgent feature
