@@ -14,7 +14,7 @@
 * Adding remote Git-repositories (read-only).
 * Adding remote SVN-repositories (read-only).
 * Import Git repositories using the command line. 
-* Download a Git repository using `http://` or `git://`
+* Download a Git repository using `http://` or `git://` (as zipped raw files, or for git clone. Cloning via http:// should give read-only access, as in github)
 
 ## SSH Access
 * Add SSH-Keys to users
