@@ -7,6 +7,7 @@
 * Add a path to repositories that points to the file inside of the repository.
 * Add a commit_id to ontology_versions and create a new version for each update of a ontology.
 * Download of ontology-versions should work with the new model.
+* Should repositories also contain links (since permissions for links should be inherited from those for the repository)?
 
 ## Next Steps
 * Online-Editor for ontologies.
