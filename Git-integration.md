@@ -1,8 +1,8 @@
 ## Milestone 1
 * New library for git access.
-* Introduce a "Repository"-Model that has many ontologies.
-* Detach privileges from ontologies and attach them to repositories.
-* Repository CRUD
+* [DONE] Introduce a "Repository"-Model that has many ontologies.
+* [DONE] Detach privileges from ontologies and attach them to repositories.
+* [DONE] Repository CRUD
 * Ontology CRUD (upload/replace/delete file in a repository)
 * Add a path to repositories that points to the file inside of the repository.
 * Add a commit_id to ontology_versions and create a new version for each update of a ontology.
