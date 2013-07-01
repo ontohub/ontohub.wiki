@@ -57,4 +57,4 @@ rake sunspot:solr:start
 2. Download the Hets installer image
 3. Double-click the image file (hets-[...].dmg)
 4. Double-click the Hets virtual drive (white drive icon on desktop)
-5. Double-click the Hets installer
+5. move the Hets.app to your Application-Folder
