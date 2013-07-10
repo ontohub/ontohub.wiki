@@ -2,7 +2,7 @@
    * [[Distributed RESTful services]]
 * [[IRIs|IRI naming scheme]]
 * [[Versioning]] and [[Branching]]
-* [[Installation in Mac OSX Snow Leopard]]
+* [[Installation on Mac OS X Lion and up]]
 * Test data
     * bulk imports:
         * [URLs of all COLORE ontologies](https://gist.github.com/2204887)
