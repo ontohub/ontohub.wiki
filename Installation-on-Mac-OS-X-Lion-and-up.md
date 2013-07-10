@@ -89,6 +89,10 @@ Now we can actually start installing the necessary gems:
   - If it fails because of a **mysql** dependency, remove that dependency from the *Gemfile*.
   - and try again...
 
+## solr
+
+You need to install Java.
+
 ## setup
 
 In ontohub directory:
