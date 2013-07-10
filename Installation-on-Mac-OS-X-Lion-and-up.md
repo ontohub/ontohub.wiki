@@ -98,12 +98,27 @@ To force a java installation issue the following command:
 
 After this a window will appear which will prompt the java installation.
 
+## redis
+
+In order for resque to work, we need to install redis.
+We use homebrew for that:
+
+- `brew install redis`
+
+Ensure that redis is managed by launchd:
+
+- `launchctl load ~/Library/LaunchAgents/homebrew.mxcl.redis.plist`
+
+a call to `redis-cli` should successfully connect you to the database.  
+*exit* with `exit`.
+
 ## setup
 
 In ontohub directory:
 
 - `rake db:migrate:reset`
 - `rake sunspot:solr:start`
+- `rake resque:work`
 
 Now you should be ready...
 
