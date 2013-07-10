@@ -1,5 +1,4 @@
-Installation on Mac OS X (Lion and up)
-======================================
+*This guide is for Lion (10.7) and up... especially Mountain Lion (10.8)*
 
 ## Homebrew
 
