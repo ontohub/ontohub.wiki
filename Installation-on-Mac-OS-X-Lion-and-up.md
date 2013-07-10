@@ -91,7 +91,12 @@ Now we can actually start installing the necessary gems:
 
 ## solr
 
-You need to install Java.
+On Lion and up Java isn't installed automatically anymore. 
+To force a java installation issue the following command:
+
+- `Java –version`
+
+After this a window will appear which will prompt the java installation.
 
 ## setup
 
