@@ -112,6 +112,13 @@ Ensure that redis is managed by launchd:
 a call to `redis-cli` should successfully connect you to the database.  
 *exit* with `exit`.
 
+## hets
+
+The Heterogenous Toolset is needed to perform Operations during Ontology import.
+You can fetch it from its [Uni Bremen Homepage][hets_link]. Just download
+the most current version (at the time of writing: [2013-06-28][hets_current_dmg]), open
+it and drag the Hets file (actually the Hets.app directory) into your Applications directory.
+
 ## setup
 
 In ontohub directory:
@@ -142,3 +149,6 @@ by http://application_folder-name.dev in your browser
 
 Usually pow restarts applications when needed, but you can
 force it with `powder restart`.
+
+[hets_link]: http://www.informatik.uni-bremen.de/agbkb/forschung/formal_methods/CoFI/hets/intel-mac/dmgs/
+[hets_current_dmg]: http://www.informatik.uni-bremen.de/agbkb/forschung/formal_methods/CoFI/hets/intel-mac/dmgs/Hets-2013-06-28.dmg
