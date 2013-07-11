@@ -94,7 +94,7 @@ Now we can actually start installing the necessary gems:
 On Lion and up Java isn't installed automatically anymore. 
 To force a java installation issue the following command:
 
-- `Java –version`
+- `java –version`
 
 After this a window will appear which will prompt the java installation.
 
