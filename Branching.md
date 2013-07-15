@@ -14,12 +14,14 @@ Classifiers
 * **completing** for the implementation of an urgent feature
 * **correcting** for the implementation of a non-severe bug
 * **recovering** for the implementation of a severe bug
+* **specifying** for the specification of APIs and non-implemented code
 
 Examples
 * **augmenting134_importing_hets_library**
 * **completing122_deleting_ontologies**
 * **correcting144_displaying_no_symbol_list_for_distributed_ontologies**
 * **recovering124_displaying_ontologies**
+* **specifying179_formalizing_ontology_repository_service**
 
 4) Ressources:
 * http://blogpro.toutantic.net/2012/01/02/another-git-branching-model/
