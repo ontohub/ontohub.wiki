@@ -107,6 +107,7 @@ We use homebrew for that:
 
 Ensure that redis is managed by launchd:
 
+- `ln -sfv /usr/local/opt/redis/*.plist ~/Library/LaunchAgents`
 - `launchctl load ~/Library/LaunchAgents/homebrew.mxcl.redis.plist`
 
 a call to `redis-cli` should successfully connect you to the database.  
