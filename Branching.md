@@ -3,6 +3,8 @@
 * **staging** for verifying the reediness of feature release
 * **develop** for verifying if features of the current release conflict with each other
 
+Everyone shall commit and push to the feature branch often. Everyone shall merge his/her feature branches into develop by Tuesday noon (but only if tests pass locally in the branch).
+
 2) There must be two deployment branches:
 * **ontohub.org** for the version currently deployed in the website
 * **staging.ontohub.org** for the version currently deployed in the staging website
