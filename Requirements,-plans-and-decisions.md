@@ -2,6 +2,6 @@ This page documents the argumentation supporting requirements, pans, and decisio
 
 ## Flexible Width (Responsiveness)
 
-* We adopted flexible width because this is a feature of the Bootstrap tool
+* We adopted flexible width because this is an intrinsic feature of the Bootstrap tool
 * We did not justify responsiveness with a user-related requirement
 * We assume that the cost of responsiveness and the design issues are minimal
