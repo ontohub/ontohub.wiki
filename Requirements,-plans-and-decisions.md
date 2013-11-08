@@ -1,6 +1,6 @@
 This page documents the argumentation supporting requirements, pans, and decisions. It documents the pros and contras supporting team decisions so that newer discussions can be grounded on past discussions.
 
-# Flexible Width (responsiveness) x Fixed Width
+## Flexible Width (responsiveness) x Fixed Width
 
 * Ontohub users are using notebooks and desktop (Daniel, Fabian) [not tablets and definitely not phones]
 * Decide a subset of user-targeted sizes [possibly 1000px and 1200px]
