@@ -1,5 +1,7 @@
 * [[Requirements, Plans and Decisions]]
 * [[Architecture]]
+   * **Code-specific views and documentation**
+     * [[Code-View on importing Ontologies]]
    * [[Distributed RESTful services]]
 * [[IRIs|IRI naming scheme]]
 * [[Versioning]] and [[Branching]]
