@@ -1,12 +1,13 @@
 * [[Requirements, Plans and Decisions]]
 * [[Guides]]
+  * [[Installation on Mac OS X Lion and up]]
+  * [[SSH/git]]
 * [[Architecture]]
    * **Code-specific views and documentation**
      * [[Code-View on importing Ontologies]]
    * [[Distributed RESTful services]]
 * [[IRIs|IRI naming scheme]]
 * [[Versioning]] and [[Branching]]
-* [[Installation on Mac OS X Lion and up]]
 * Test data
     * bulk imports:
         * [URLs of all COLORE ontologies](https://gist.github.com/2204887)
