@@ -1,4 +1,5 @@
 * [[Requirements, Plans and Decisions]]
+* [[Guides]]
 * [[Architecture]]
    * **Code-specific views and documentation**
      * [[Code-View on importing Ontologies]]
