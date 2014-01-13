@@ -1,3 +1,5 @@
+## Set up as a client (User)
+
 * First you will need an account.
 
 If you have one, you will need to add a SSH-key. This can be done by clicking on your username on the
@@ -14,3 +16,16 @@ After this you need to set up your ssh key as you always do (either by naming it
 When you clone a repository the style would be: `git@develop.ontohub.org:<repository_name>.git` in which
 you need to replace `<repository_name>` with the actual repository name. User of a ssh config will of course
 replace the `git@develop.ontohub.org` portion with the `Host` supplied in the *ssh_config*.
+
+## Server instructions for git/ssh integration of ontohub
+
+### the git user
+
+- `adduser git --home /srv/http/ontohub/shared/data/git_user/`
+- `usermod -aG ontohub git`
+- `usermod -g ontohub git`
+- `chmod -R 660 .ssh/authorized_keys`
+- `setfacl -R -m u:ontohub:rwx /srv/http/ontohub/shared/data/git_user/`
+- `setfacl -d -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
+- `setfacl -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
+
