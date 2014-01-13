@@ -29,3 +29,6 @@ replace the `git@develop.ontohub.org` portion with the `Host` supplied in the *s
 - `setfacl -d -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
 - `setfacl -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
 
+Also (for now) you will need to adjust the `sshd_config`, which is usually placed in */etc/ssh/sshd_config*,
+by adding a line `StrictModes no`. See the reasons for this in [issue 304](https://github.com/ontohub/ontohub/issues/304#issuecomment-30078775).
+
