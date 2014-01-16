@@ -37,7 +37,7 @@ fast because is is eleven o'clock at night you can do this:
 
 - `ssh into-a-ontohub-machine`
 - `./ontohub-console.sh`
-- `user = User.where(email: 'my-email-here')`
+- `user = User.where(email: 'my-email-here').first`
 - `user.admin = true`
 - `user.save`
 
