@@ -1,8 +1,9 @@
 * [[Requirements, Plans and Decisions]]
 * [[Guides]]
+  * [[Deployment]]
+  * [[Error/Problem-Investigation]]
   * [[Installation on Mac OS X Lion and up]]
   * [[SSH/git]]
-  * [[Error/Problem-Investigation]]
 * [[Architecture]]
    * **Code-specific views and documentation**
      * [[Code-View on importing Ontologies]]
