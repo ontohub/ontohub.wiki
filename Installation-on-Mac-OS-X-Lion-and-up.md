@@ -120,6 +120,22 @@ You can fetch it from its [Uni Bremen Homepage][hets_link]. Just download
 the most current version (at the time of writing: [2013-06-28][hets_current_dmg]), open
 it and drag the Hets file (actually the Hets.app directory) into your Applications directory.
 
+**Important:** As of January 30th 2014 the hets builds provided by the Uni Bremen homepage
+will **only** work with Mac OS X Mavericks (10.9) and up.
+
+Furthermore, we now have a homebrew package for hets (which is currently based on the same dmg-file and
+nightly builds).
+
+We can install it like this:
+
+```
+brew tap 0robustus1/hets
+brew install hets --with-nightly
+```
+
+If there is a new dmg released you can update hets through the homebrew process (`brew upgrade`), until
+then you can fetch the latest nightly build with `hets-update`.
+
 ## setup
 
 In ontohub directory:
