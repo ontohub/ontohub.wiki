@@ -4,7 +4,7 @@ Checkout the ontohub.org branch in your local ontohub git repository clone, then
 
     cap production deploy
 
-# Install an ontohub instance
+# [UNFINISHED] Install an ontohub instance
 
 This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.com/start-download?distro=server&bits=64&release=latest) installation. Unless stated otherwise, the shell commands have to be executed as root.
 
@@ -35,22 +35,107 @@ This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.c
     gem install passenger
     passenger-install-apache2-module -a
 
+### Ontohub user
+
+    useradd -G rvm -s /bin/bash ontohub
+
+## Install ontohub code on the server
+
+Choose one of the following methods. The first one just clones the ontohub master branch on the server and the second one enables you to maintain the settings in git and deploy via capistrano. 
+
+### Clone ontohub code
+
+    mkdir -p /srv/http/ontohub
+    git clone https://github.com/ontohub/ontohub /srv/http/ontohub/current
+    chown -R ontohub:ontohub /srv/http/ontohub
+
+### Deployment with capistrano
+
+Any commands in this section happen as user on your local machine. It is assumed, you have a recent Ruby installation.
+
+Be aware of the hostname, your production deployment machine uses. You should be able to login as user ontohub with an SSH key into your machine (`ssh ontohub@<hostname>`).
+
+To clone the code and create a branch for your deployment, run:
+
+    git clone https://github.com/ontohub/ontohub
+    cd ontohub
+    git checkout -b <hostname>
+    gem install bundler
+    bundle
+
+Change hostname in `config/settings/production.yml`.
+
+Now commit the settings:
+
+    git commit -am 'Changed hostname in settings file.'
+
+You can deploy this codebase to your server with:
+
+    cap production deploy
+
 ## Configuration
 
 ### Apache
 
 #### Passenger
 
-Be sure, you use the right Ruby and passenger versions for the following file contents. They are determinable with ```ruby -v``` and ```gem list passenger```.
+Be sure, you use the right Ruby and passenger versions for the following file contents. They are determinable with `ruby -v` and `gem list passenger`.
 
-Put the following inside ```/etc/apache2/mods-available/passenger.load```:
+Put the following inside `/etc/apache2/mods-available/passenger.load`:
 
     LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.0/gems/passenger-4.0.37/buildout/apache2/mod_passenger.so
 
-And this into ```/etc/apache2/mods-available/passenger.conf```:
+And this into `/etc/apache2/mods-available/passenger.conf`:
     
     <IfModule mod_passenger.c>
         PassengerRoot /usr/local/rvm/gems/ruby-2.1.0/gems/passenger-4.0.37
         PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.1.0/wrappers/ruby
     </IfModule>
 
+Enable this configuration by `a2enmod passenger`.
+
+#### Virtual host
+
+This has to be placed into `/etc/apache2/sites-available/ontohub.conf`:
+
+    <VirtualHost *:80>
+      ServerName ontohub.org
+      DocumentRoot /srv/http/ontohub/current/public
+    
+      <Directory /srv/http/ontohub/public>
+        AllowOverride all 
+        Options -MultiViews
+      </Directory>
+    </VirtualHost>
+
+Enable this configuration by `a2ensite ontohub`.
+
+#### Restart
+
+Apache has to be restarted. Run `service apache2 restart`.
+
+### Git daemon
+
+Create an upstart script (i.e. `/etc/init/git-daemon.conf`):
+
+    start on startup
+    stop on shutdown
+    setuid nobody
+    setgid nogroup
+    exec /usr/bin/git daemon \
+        --reuseaddr \
+        --export-all \
+        --syslog \
+        --base-path=/srv/http/ontohub/shared/data/git_daemon
+    respawn
+
+### Tomcat with Solr
+    
+    cd /root
+    version=4.6.1
+    wget http://apache.openmirror.de/lucene/solr/$version/solr-$version.tgz
+    tar xzf solr-$version.tgz
+    cp solr-$version/dist/solr-solrj-$version.jar /var/lib/tomcat6/webapps/solr.war
+    ln -s /srv/http/ontohub/current/solr/conf /var/lib/tomcat6/webapps/solr/
+
+The war-Package should be automatically loaded.
