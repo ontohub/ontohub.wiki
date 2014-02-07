@@ -1,6 +1,4 @@
-Issue #639 lists the most important gems, we use in Ontohub.
-
-The list from the issue as copy:
+[Issue #639](https://github.com/ontohub/ontohub/issues/574) lists the most important gems, we use in Ontohub.
 
 ## Model
 
