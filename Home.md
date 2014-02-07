@@ -1,6 +1,7 @@
 * [[Requirements, Plans and Decisions]]
 * [[Guides]]
   * [[Deployment]]
+  * [[Documentation for most important gems]]
   * [[Error/Problem-Investigation]]
   * [[Installation on Mac OS X Lion and up]]
   * [[SSH/git]]
