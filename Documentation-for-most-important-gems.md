@@ -2,14 +2,25 @@ Issue #639 lists the most important gems, we use in Ontohub.
 
 The list from the issue as copy:
 
+## Model
+
+* has_scope
+
+## View
+
 * bootstrap-sass
 * compass
 * hamlbars
 * haml-rails
-* rails_config
-* simple_form39
+* simple_form
+
+## Controller
+
 * inherited_resources
-* has_scope
+* kaminari
+
+## "Infrastructure"
+
+* rails_config
 * devise
 * cancan
-* kaminari
