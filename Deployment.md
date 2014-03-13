@@ -119,13 +119,13 @@ Be sure, you use the right Ruby and passenger versions for the following file co
 
 Put the following inside `/etc/apache2/mods-available/passenger.load`:
 
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.0/gems/passenger-4.0.37/buildout/apache2/mod_passenger.so
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.1/gems/passenger-4.0.38/buildout/apache2/mod_passenger.so
 
 And this into `/etc/apache2/mods-available/passenger.conf`:
     
     <IfModule mod_passenger.c>
-        PassengerRoot /usr/local/rvm/gems/ruby-2.1.0/gems/passenger-4.0.37
-        PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.1.0/wrappers/ruby
+        PassengerRoot /usr/local/rvm/gems/ruby-2.1.1/gems/passenger-4.0.38
+        PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.1.1/wrappers/ruby
     </IfModule>
 
 Enable this configuration by `a2enmod passenger`.
