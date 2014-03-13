@@ -37,23 +37,30 @@ This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.c
 
 ### Ontohub user
 
-    useradd -G rvm -s /bin/bash ontohub
+    useradd -G rvm -s /bin/bash -m ontohub
 
 ## Install ontohub code on the server
 
-Choose one of the following methods. The first one just clones the ontohub master branch on the server and the second one enables you to maintain the settings in git and deploy via capistrano. 
+Choose one of the following methods. The first one just clones the ontohub master branch on the server and the second one enables you to maintain the settings in git and deploy via capistrano.
+
+Prepare the code directory as follows:
+
+    mkdir -p /srv/http/ontohub
+    chown ontohub:ontohub /srv/http/ontohub
+
+Now choose between the following two methods to obtain the code. The latter is recommended.
 
 ### Clone ontohub code
 
-    mkdir -p /srv/http/ontohub
-    git clone https://github.com/ontohub/ontohub /srv/http/ontohub/current
-    chown -R ontohub:ontohub /srv/http/ontohub
+    su ontohub -c "git clone https://github.com/ontohub/ontohub /srv/http/ontohub/current"
 
 ### Deployment with capistrano
 
 Any commands in this section happen as user on your local machine. It is assumed, you have a recent Ruby installation.
 
 Be aware of the hostname, your production deployment machine uses. You should be able to login as user ontohub with an SSH key into your machine (`ssh ontohub@<hostname>`).
+
+#### Clone
 
 To clone the code and create a branch for your deployment, run:
 
@@ -63,15 +70,37 @@ To clone the code and create a branch for your deployment, run:
     gem install bundler
     bundle
 
-Change hostname in `config/settings/production.yml`.
+#### Prepare own publicly accessable git repository
+
+In the current capistrano configuration, you would need a publicly accessable git repository, the server fetches from. You can fork the ontohub repository on GitHub or create your own empty repository somewhere else.
+
+Add your repository URL as a remote to your local ontohub clone:
+
+    git remote add <remote-name> <url>
+
+#### Adjust settings
+
+Change the hostname in `config/settings/production.yml` to the one of your deployment machine and the capistrano `repo_url` setting in `config/deploy.rb` to your public repository URL.
 
 Now commit the settings:
 
-    git commit -am 'Changed hostname in settings file.'
+    git commit -am 'Changed hostname and git repo.'
+
+Push the changes to your own repo:
+
+    git push <remote-name> <hostname>
+
+You need a master branch. For now, just push your host-specific one to master.
+
+    git push <remote-name> master
+
+#### Deploy
 
 You can deploy this codebase to your server with:
 
     cap production deploy
+
+(This should work&trade; now without any errors).
 
 ## Configuration
 
