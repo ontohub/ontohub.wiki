@@ -35,26 +35,33 @@ This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.c
     gem install passenger
     passenger-install-apache2-module -a
 
-### Ontohub user
+### Users
 
     useradd -G rvm -s /bin/bash -m ontohub
+    useradd -g ontohub -s /bin/sh -d /srv/http/ontohub/shared/data/git_user git
+
+### Basic database setup
+
+    su postgres -c psql
+    create user ontohub;
+    create database ontohub;
+    grant all on database ontohub to ontohub;
+    \q
 
 ## Install ontohub code on the server
 
-Choose one of the following methods. The first one just clones the ontohub master branch on the server and the second one enables you to maintain the settings in git and deploy via capistrano.
+**Choose one of the following methods.** *Option 1* just clones the ontohub master branch on the server and *Option 2* enables you to maintain the settings in git and deploy via capistrano. The latter is recommended.
 
 Prepare the code directory as follows:
 
     mkdir -p /srv/http/ontohub
     chown ontohub:ontohub /srv/http/ontohub
 
-Now choose between the following two methods to obtain the code. The latter is recommended.
-
-### Clone ontohub code
+### Clone ontohub code (Option 1)
 
     su ontohub -c "git clone https://github.com/ontohub/ontohub /srv/http/ontohub/current"
 
-### Deployment with capistrano
+### Deployment with capistrano (Option 2)
 
 Any commands in this section happen as user on your local machine. It is assumed, you have a recent Ruby installation.
 
