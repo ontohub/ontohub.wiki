@@ -1,12 +1,6 @@
-# Deploy current code to ontohub.org
-
-Checkout the ontohub.org branch in your local ontohub git repository clone, then execute:
-
-    cap production deploy
-
 # [UNFINISHED] Install an ontohub instance
 
-This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.com/start-download?distro=server&bits=64&release=latest) installation. Unless stated otherwise, the shell commands have to be executed as root.
+This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.com/start-download?distro=server&bits=64&release=latest) installation. Unless stated otherwise, the shell commands have to be executed as root. Make sure your filesystem supports ACLs.
 
 ## Install dependencies
 
@@ -19,7 +13,7 @@ This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.c
 ### PostgreSQL, Apache, redis, Tomcat, Hets
 
     apt-get install -y postgresql apache2 apache2-dev libapr1-dev libaprutil1-dev libcurl4-openssl-dev \
-                       git tomcat6 tomcat6-admin redis-server hets
+                       git tomcat7 tomcat7-admin redis-server hets
 
 #### Update hets to nightly version
 
@@ -50,20 +44,16 @@ This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.c
 
 ## Install ontohub code on the server
 
-**Choose one of the following methods.** *Option 1* just clones the ontohub master branch on the server and *Option 2* enables you to maintain the settings in git and deploy via capistrano. The latter is recommended.
+This step enables you to maintain the settings of your own Ontohub instance in git and to deploy via capistrano.
 
 Prepare the code directory as follows:
 
     mkdir -p /srv/http/ontohub
     chown ontohub:ontohub /srv/http/ontohub
 
-### Clone ontohub code (Option 1)
+### Deployment with capistrano
 
-    su ontohub -c "git clone https://github.com/ontohub/ontohub /srv/http/ontohub/current"
-
-### Deployment with capistrano (Option 2)
-
-Any commands in this section happen as user on your local machine. It is assumed, you have a recent Ruby installation.
+**Any commands in this section happen as user on your local machine.** It is assumed, you have a recent Ruby installation.
 
 Be aware of the hostname, your production deployment machine uses. You should be able to login as user ontohub with an SSH key into your machine (`ssh ontohub@<hostname>`).
 
@@ -89,9 +79,11 @@ Add your repository URL as a remote to your local ontohub clone:
 
 Change the hostname in `config/settings/production.yml` to the one of your deployment machine and the capistrano `repo_url` setting in `config/deploy.rb` to your public repository URL.
 
+Also consider changing the name of your Ontohub instance, the outgoing mail address and the footer links right now.
+
 Now commit the settings:
 
-    git commit -am 'Changed hostname and git repo.'
+    git commit -am 'Configured custom Ontohub instance.'
 
 Push the changes to your own repo:
 
@@ -105,13 +97,27 @@ You need a master branch. For now, just push your host-specific one to master.
 
 You can deploy this codebase to your server with:
 
-    cap production deploy
+    bundle exec cap production deploy
 
 (This should work&trade; now without any errors).
 
 ## Configuration
 
 ### Apache
+
+#### mod_rewrite
+
+    a2enmod rewrite
+
+#### /srv directory
+
+Be sure, the access to web applications inside `/srv` is granted. A stanza like the following has to be uncommented/included in your `/etc/apache2/apache2.conf`:
+
+    <Directory /srv/>
+      Options Indexes FollowSymLinks
+      AllowOverride None
+      Require all granted
+    </Directory>
 
 #### Passenger
 
@@ -138,7 +144,7 @@ This has to be placed into `/etc/apache2/sites-available/ontohub.conf`:
       ServerName ontohub.org
       DocumentRoot /srv/http/ontohub/current/public
     
-      <Directory /srv/http/ontohub/public>
+      <Directory /srv/http/ontohub/current/public>
         AllowOverride all 
         Options -MultiViews
       </Directory>
@@ -150,7 +156,68 @@ Enable this configuration by `a2ensite ontohub`.
 
 Apache has to be restarted. Run `service apache2 restart`.
 
+### Ontohub god (process manager)
+
+Ontohub uses god to manage the sidekiq processes. Sidekiq is used as a job queue for parallel execution of jobs like parsing ontologies.
+
+Create `/etc/init/ontohub.conf` with the following contents:
+
+    description "Ontohub god"
+    start on (net-device-up and local-filesystems)
+    stop on runlevel [016]
+
+    respawn
+    setuid ontohub
+    env RAILS_ENV=production
+    env HOME=/home/ontohub
+
+    exec ~/god --no-daemonize --config-file config/god/app.rb --log-level debug --pid tmp/pids/god.pid --log log/god.log
+
+    pre-stop exec ~/god terminate
+
+And also `/home/ontohub/god`:
+
+    #/bin/sh
+    cd /srv/http/ontohub/current
+    mkdir -p tmp/pids
+    echo $$ > tmp/pids/god.pid
+    exec /usr/local/rvm/wrappers/default/ruby bin/god $*
+
+To make this script executable, run `chmod 755 /home/ontohub/god`.
+
+Then start the defined service:
+
+    service ontohub start
+
 ### Git daemon
+
+#### Directories and permissions
+
+    cd /srv/http/ontohub/shared/data
+
+	mkdir -p git_daemon
+	chown ontohub:ontohub git_daemon
+	setfacl -m u:ontohub:rwx,d:u:ontohub:rwx git_daemon
+	setfacl -m g:ontohub:rwx,d:g:ontohub:rwx git_daemon
+
+    mkdir -p git_user/.ssh
+	chmod 700 git_user/.ssh
+	touch git_user/.ssh/authorized_keys
+	chmod 600 git_user/.ssh/authorized_keys
+	chown -R git:ontohub git_user
+	setfacl -Rm u:ontohub:rwx,d:u:ontohub:rwx git_user
+	setfacl -Rm g:ontohub:rwx,d:g:ontohub:rwx git_user
+
+	mkdir -p repositories
+	chown ontohub:ontohub repositories
+	setfacl -m u:ontohub:rwx,d:u:ontohub:rwx repositories
+	setfacl -m g:ontohub:rwx,d:g:ontohub:rwx repositories
+
+#### SSH access
+
+Adjust `/etc/ssh/sshd_config` by adding a line `StrictModes no`. The reasons for this is [issue 304](https://github.com/ontohub/ontohub/issues/304#issuecomment-30078775). Note, that this loosens security on your server (especially if it is a multi-user system).
+
+#### Service
 
 Create an upstart script (i.e. `/etc/init/git-daemon.conf`):
 
@@ -165,13 +232,57 @@ Create an upstart script (i.e. `/etc/init/git-daemon.conf`):
         --base-path=/srv/http/ontohub/shared/data/git_daemon
     respawn
 
+Start the git daemon:
+
+    service git-daemon start
+
 ### Tomcat with Solr
     
     cd /root
-    version=4.6.1
+    version=4.7.0
     wget http://apache.openmirror.de/lucene/solr/$version/solr-$version.tgz
     tar xzf solr-$version.tgz
-    cp solr-$version/dist/solr-solrj-$version.jar /var/lib/tomcat6/webapps/solr.war
-    ln -s /srv/http/ontohub/current/solr/conf /var/lib/tomcat6/webapps/solr/
+    cp solr-$version/dist/solr-solrj-$version.jar /var/lib/tomcat7/webapps/solr.war
+    ln -s /srv/http/ontohub/current/solr/conf /var/lib/tomcat7/webapps/solr/
 
-The war-Package should be automatically loaded.
+The war package should be automatically loaded.
+
+### Ontohub itself
+
+Besides the configuration, which was already done during the deployment via capistrano, we need to create a user and import some basic data like categories.
+
+#### Prepare shell
+
+	su -l ontohub
+	cd /srv/http/ontohub/current
+	export RAILS_ENV=production
+	alias run='rvm default do bundle exec'
+
+#### Create first user
+
+To gain a Rails console inside the Ontohub instance, you have to run the following:
+
+    run rails c
+
+Now create an admin user:
+
+    me = User.new name: 'Alice', email: 'alice@example.org', password: 'changeme'
+	me.admin = true
+	me.confirm!
+	exit
+
+#### Import basic data
+
+    run rake generate:metadata
+	run rake import:logicgraph
+
+## Guide TODOs
+
+* Branching the own instance configuration from master currently is a problem, because our hets version validation changed and the Ubuntu package already uses the new format. This should be solved by the next release.
+* It is not clear, if SOLR already runs as expected after this guide.
+
+# [For Developers] Deploy current code to ontohub.org
+
+Checkout the ontohub.org branch in your local ontohub git repository clone, then execute:
+
+    cap production deploy
