@@ -59,8 +59,8 @@ with postgresql-libraries. In order to use our homebrew
 version we have to do one of three things.
 
 1. Delete the postgresql-specific files in */usr/bin*
-2. In *.profile* (At the beginning): export PATH = /usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/texbin
-3. In *.profile* (anywhere **preferred**): export PATH = /usr/local/bin:$PATH
+2. In *.profile* (At the beginning): `export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/texbin`
+3. In *.profile* (anywhere **preferred**): `export PATH=/usr/local/bin:$PATH`
 
 After this we should create the config directory for postgres:
 
@@ -72,6 +72,11 @@ database (`\q` lets you quit).
 Now we have to create the user to be used by ontohub in development:
 
 - `createuser -d -w -s postgres`
+
+You'll also (probably) need to create the two databases:
+
+- `createdb ontohub_development`
+- `createdb ontohub_test`
 
 ## gems
 
