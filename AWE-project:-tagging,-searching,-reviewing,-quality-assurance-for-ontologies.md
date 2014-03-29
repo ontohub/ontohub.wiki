@@ -3,7 +3,8 @@ The project shall provide a database of ontologies. Ontologies are just files; t
 The project should provide
 * tagging of ontologies
 * searching ontologies by name, description, tags
-* writing rewviews for ontologies
+  * auto-completion with refinements (you search for "foo" and decide on searching for "bar" in the results for foo)
+* writing reviews for ontologies
 * ontologies should be always displayed with reviewed ontologies first
 * perhaps also some rating of ontologies?
 
