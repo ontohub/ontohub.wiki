@@ -60,3 +60,4 @@ Please feel free to alter and extend this list.
 - Does the proposal include new gems? If so, why? (is there a good reason).
 - Can a specific change be generalized as such that other parts of the codebase
   can benefit?
+- Is a rather complex method documented? (through code-comments)
