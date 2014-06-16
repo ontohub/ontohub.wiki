@@ -51,5 +51,10 @@ If you also need to manually confirm your account you can issue this:
   - Post the actual error-message you experienced
   - Give as much information as possible about the test-case
     (e.g. your user-name, the repository/ontology with which the error occured, ...)
+- Try to involve specific persons by mentioning them (`@username`)
+  - You can also mention multiple people in one go. We propose to use the following groups:
+     - `@ontohub-core-developers` The core team.
+        It should be the most active and react pretty fast to new issues.
+     - `@ontohub-contributors` A superset of the core team. Includes all registered contributors to ontohub.
 
 
