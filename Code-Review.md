@@ -45,19 +45,22 @@ The usual workflow presents itself like this:
 
 ### Review Notes
 
-This are some questions a **reviewer** might ask herself when reviewing a pull-request.
+This is about the questions a **reviewer** might ask herself when reviewing a pull-request.
 
 Please feel free to alter and extend this list.
 
 - Does the proposal include tests?
   - Are specs (preferable) used instead of test/unit tests?
-- Are all tests passing? (At least on travis, preferably check on own system too)
-- Does the code solve the actual problem?
+  - Should the proposal contain system (integration or high-level) tests?
+    - If it should, does it contain these tests?
+- Are all tests passing? (At least on travis, preferably check on your own system too)
+- Does the code solve the **actual** problem?
 - Is there a better (more concise) way to express code excerpts?
   - Are there useful optimizations/refactorings which could be done right now?
 - Does the code conform to our style guidelines?
   - Should we adjust our style guidelines based on something we can learn from this code?
-- Does the proposal include new gems? If so, why? (is there a good reason).
+- Does the proposal include new gems? If so, why? (is there a good reason?).
 - Can a specific change be generalized as such that other parts of the codebase
   can benefit?
 - Is a rather complex method documented? (through code-comments)
+- Do you have problems understanding part of the code? If so, ask, or propose simplifying the code (if this is at all possible)
