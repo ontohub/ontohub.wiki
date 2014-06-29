@@ -45,16 +45,9 @@ If you also need to manually confirm your account you can issue this:
 
 - `user.confirm!`
 
-## How do we report errors
+### Discovering a new issue
 
-- It is best to be as precise as possible:
-  - Post the actual error-message you experienced
-  - Give as much information as possible about the test-case
-    (e.g. your user-name, the repository/ontology with which the error occured, ...)
-- Try to involve specific persons by mentioning them (`@username`)
-  - You can also mention multiple people in one go. We propose to use the following groups:
-     - `@ontohub/ontohub-core-developers` The core team.
-        It should be the most active and react pretty fast to new issues.
-     - `@ontohub/ontohub-contributors` A superset of the core team. Includes all registered contributors to ontohub.
+If you discover a new issue, you should report it, some useful informations
+on that can be found here: [[Reporting Errors and Issues]].
 
 
