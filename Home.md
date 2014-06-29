@@ -17,8 +17,9 @@ of ontohub to gain more understanding of complex code segments:
 
 ## Workflows
 
-  * [[Code Review|Code-Review]]
+  * [[Code Review|Code-Review]] (issueing Pull-Requests)
   * [[Error/Problem-Investigation]]
+  * [[Reporting Errors and Issues]]
   * [[Versioning]] and [[Branching]]
 
 
