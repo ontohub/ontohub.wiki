@@ -28,6 +28,7 @@ The usual workflow presents itself like this:
   The description should contain some information as to what this pull-request
   is supposed to *solve*. In the case of an issue-related pull-request the
   **proposer** shall reference the issue in the description.
+  -  Part of the pull-request should be an up-to-date merge of staging (see **staging-merge** below).
 3. The **reviewer** starts the reviewing process.  
   Some notes on the specific parts the reviewer should pay attention
   to are outlined in the *Review Notes* section below.
@@ -42,6 +43,49 @@ The usual workflow presents itself like this:
   with a Thumbs up :+1: `:+1:`.
 8. The **proposer** merges the pull-request (and closes, if applicable, the corresponding issue).
   If the branch isn't needed anymore the **proposer** shall delete it **as soon as possible**.
+
+### the staging-merge
+
+As the title implies there should be *exactly* one merge of staging into the issue-branch.
+This merge should be the last commit in the branch (also called branch-HEAD in git).
+
+The reason for that is, that multiple merges unnecessarily clutter the branch with interim
+commits, which may have conflicts on them. But more importantly the make it (nearly) impossible
+to interactively rebase the branch in order to merge or split commits or fix small errors
+without producing another commit.
+
+So that is why there should only be one merge of staging per issue-branch.
+
+It also needs to be the last commit to make it easy to rebase or to update the merge:
+
+Updating the merge is possible by removing the merge-commit (through reset) and then performing
+a new merge. This is basically the same way for rebasing: removing the merge-commit, performing
+the rebase action and then performing a new merge.
+
+> But what if i need some new changes of staging in order to complete the work on my branch?
+
+We use rebase for that. If you'll need some staging for your branch you can just rebase your branch
+via staging.
+
+#### Merge-Flow
+
+- Initial State: I'm done with my branch and want to create a pull-request
+  - `git merge staging` (ensure that staging is up-to-date first)
+
+  - A Pull-Request comment requires you to change a commit:
+    - `git reset --hard HEAD^` (will delete the changes the last commit (the merge) made to your branch)
+    - `git rebase -i parent-of-some-commit` perform your changes
+    - `git merge staging`
+
+  - You want to be up-to-date with the real staging:
+    - `git reset --hard HEAD^` (will delete the changes the last commit (the merge) made to your branch)
+    - `git merge staging`
+
+#### In need of staging
+
+- Initial State: I'm working on my branch, but need some new changes which are part of staging
+- `git rebase staging` (ensure that staging is up-to-date first)
+  - Perform possible conflict resolution
 
 ### Review Notes
 
