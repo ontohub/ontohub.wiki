@@ -1,4 +1,4 @@
-*This guide is for Ubuntu*
+*This guide is for Ubuntu 14.04*
 
 ## Ruby (rbenv and ruby-build)
 
