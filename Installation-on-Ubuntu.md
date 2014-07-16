@@ -27,6 +27,11 @@ $ type rbenv
 #=> "rbenv is a function"
 ````
 
+to install a ruby version use
+
+```
+rbenv install 2.1.1p76
+```
 ### rbenv aliases
 
 As we use the *.ruby-version* to specify ontohubs ruby version,
