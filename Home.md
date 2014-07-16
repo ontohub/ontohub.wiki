@@ -2,6 +2,7 @@
 
   * [[Requirements, Plans and Decisions]]
   * [[Deployment]]
+  * [[Installation on Ubuntu]] 
   * [[Installation on Mac OS X Lion and up]]
 
 
