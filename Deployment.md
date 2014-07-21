@@ -2,6 +2,8 @@
 
 This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.com/start-download?distro=server&bits=64&release=latest) installation. Unless stated otherwise, the shell commands have to be executed as root. Make sure your filesystem supports ACLs.
 
+_**Because we are using god this installation guide only works on Ubuntu.**_
+
 ## Install dependencies
 
 ### Repositories for redis and hets
@@ -102,6 +104,13 @@ You can deploy this codebase to your server with:
 (This should work&trade; now without any errors).
 
 ## Configuration
+
+### Change secret token
+
+    rake secret
+
+... and save it into `config/initializers/secret_token.rb`.
+
 
 ### Apache
 
