@@ -198,6 +198,48 @@ Then start the defined service:
 
     service ontohub start
 
+### Git user
+
+In order to use the git functionallity of Ontohub there must be made some settings.
+In the file `config/settings/production.yml` of the ontohub instance it must be configured
+which is the git user and in which group he is.
+For example it looks like:
+
+```YAML
+git:
+  user: git
+  group: ontohub
+```
+Next we need the user on the System and must set the right permissions for him
+
+- `adduser git --home /srv/http/ontohub/shared/data/git_user/`
+- `usermod -aG ontohub git`
+- `usermod -g ontohub git`
+- `chmod -R 660 .ssh/authorized_keys`
+- `setfacl -R -m u:ontohub:rwx /srv/http/ontohub/shared/data/git_user/`
+- `setfacl -d -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
+- `setfacl -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
+
+after that we need to set up the bashrc for the git user it have to conatain following lines:
+
+```bash
+#### git user specific
+ # set PATH so it includes user's private bin if it exists
+ if [ -d "$HOME/bin" ] ; then
+     PATH="$HOME/bin:$PATH"
+ fi
+
+[[ -s "$HOME/.rvm/scripts/rvm" ]] && . "$HOME/.rvm/scripts/rvm" # Load RVM function
+```
+
+and the global bashrc which normally is located under `/etc/bash.bashrc` must contain
+
+```bash
+source /etc/profile.d/rvm.sh
+```
+
+after that you have to set up the git Deamon which will be explained next.
+
 ### Git daemon
 
 #### Directories and permissions
