@@ -217,8 +217,8 @@ Next we need the user on the System and must set the right permissions for him
 - `usermod -g ontohub git`
 - `chmod -R 660 .ssh/authorized_keys`
 - `setfacl -R -m u:ontohub:rwx /srv/http/ontohub/shared/data/git_user/`
-- `setfacl -d -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
-- `setfacl -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
+- `setfacl -R -d -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
+- `setfacl -R -m group:ontohub:rwx /srv/http/ontohub/shared/data/repositories`
 
 the global bashrc which normally is located under `/etc/bash.bashrc` must contain
 
