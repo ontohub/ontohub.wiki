@@ -241,7 +241,7 @@ after that you have to set up the git Deamon which will be explained next.
 	setfacl -m g:ontohub:rwx,d:g:ontohub:rwx git_daemon
 
     mkdir -p git_user/.ssh
-	chmod 750 git_user/.ssh
+	chmod 770 git_user/.ssh
 	touch git_user/.ssh/authorized_keys
 	chmod 660 git_user/.ssh/authorized_keys
 	chown -R git:ontohub git_user
