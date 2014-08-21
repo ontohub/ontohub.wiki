@@ -81,11 +81,22 @@ via staging.
     - `git reset --hard HEAD^` (will delete the changes the last commit (the merge) made to your branch)
     - `git merge staging`
 
+##### Fixing the mess
+
+It might happen that you've created your final-staging merge and then performed some additional commits
+without noticing. That is not really a bad thing. If it is really necessary we will also accept this.
+But generally you should try to remove the merge-commit:
+
+- `git rebase -p --onto <merge-commit-sha>^ <merge-commit-sha>`
+
+If this doesn't work somehow you could just reset back to before the merge and then cherry-pick the new commits. Or you just accept it...
+
 #### In need of staging
 
 - Initial State: I'm working on my branch, but need some new changes which are part of staging
 - `git rebase staging` (ensure that staging is up-to-date first)
   - Perform possible conflict resolution
+
 
 ### Review Notes
 
