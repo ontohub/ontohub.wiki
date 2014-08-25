@@ -21,10 +21,34 @@ _**Because we are using god this installation guide only works on Ubuntu.**_
 
     hets -update
 
-### Ruby version manager plus current Ruby
+### rbenv
 
-    curl -sSL https://get.rvm.io | bash -s stable --ruby
-    source /usr/local/rvm/scripts/rvm
+    git clone git://github.com/sstephenson/rbenv.git /usr/local/rbenv
+    
+### adding rbenv to path
+
+    echo '# rbenv setup' > /etc/profile.d/rbenv.sh
+    echo 'export RBENV_ROOT=/usr/local/rbenv' >> /etc/profile.d/rbenv.sh
+    echo 'export PATH="$RBENV_ROOT/bin:$PATH"' >> /etc/profile.d/rbenv.sh
+    echo 'eval "$(rbenv init -)"' >> /etc/profile.d/rbenv.sh
+
+    chmod +x /etc/profile.d/rbenv.sh
+    source /etc/profile.d/rbenv.sh
+
+### Install ruby-build:
+
+    pushd /tmp
+      git clone git://github.com/sstephenson/ruby-build.git
+      cd ruby-build
+      ./install.sh
+    popd
+
+### install Ruby 2.1.1
+
+    rbenv install 2.1.1
+    rbenv global 2.1.1
+
+    rbenv rehash
 
 ### Passenger (Rails (Rack) module for Apache)
 
@@ -134,16 +158,10 @@ Be sure, you use the right Ruby and passenger versions for the following file co
 
 Put the following inside `/etc/apache2/mods-available/passenger.load`:
 
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.1/gems/passenger-4.0.38/buildout/apache2/mod_passenger.so
+    LoadModule passenger_module /usr/local/rbenv/versions/2.1.1/lib/ruby/gems/2.1.1/gems/passenger-4.0.49/ext/apache2/mod_passenger.so
+PassengerRoot /usr/local/rbenv/versions/2.1.1/lib/ruby/gems/2.1.1/gems/passenger-4.0.39
+PassengerRuby /usr/local/rbenv/versions/2.1.1/bin/ruby
 
-And this into `/etc/apache2/mods-available/passenger.conf`:
-    
-    <IfModule mod_passenger.c>
-        PassengerRoot /usr/local/rvm/gems/ruby-2.1.1/gems/passenger-4.0.38
-        PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.1.1/wrappers/ruby
-    </IfModule>
-
-Enable this configuration by `a2enmod passenger`.
 
 #### Virtual host
 
@@ -190,7 +208,7 @@ And also `/home/ontohub/god`:
     cd /srv/http/ontohub/current
     mkdir -p tmp/pids
     echo $$ > tmp/pids/god.pid
-    exec /usr/local/rvm/wrappers/default/ruby bin/god $*
+    exec /usr/local/rbenv/versions/2.1.1/bin/ruby bin/god $*
 
 To make this script executable, run `chmod 755 /home/ontohub/god`.
 
@@ -223,8 +241,7 @@ Next we need the user on the System and must set the right permissions for him
 the global bashrc which normally is located under `/etc/bash.bashrc` must contain
 
 ```bash
-source /etc/profile.d/rvm.sh
-type rvm >/dev/null 2>/dev/null || echo ${PATH} | GREP_OPTIONS="" \grep "/usr/local/rvm/bin" > /dev/null || export PATH="${PATH}:/usr/local/rvm/bin"
+source /etc/profile.d/rbenv.sh
 ```
 
 after that you have to set up the git Deamon which will be explained next.
@@ -296,7 +313,7 @@ Besides the configuration, which was already done during the deployment via capi
 	su -l ontohub
 	cd /srv/http/ontohub/current
 	export RAILS_ENV=production
-	alias run='rvm default do bundle exec'
+	alias run='ruby bundle exec'
 
 #### Create first user
 
