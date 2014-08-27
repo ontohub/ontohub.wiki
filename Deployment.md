@@ -43,6 +43,14 @@ _**Because we are using god this installation guide only works on Ubuntu.**_
       ./install.sh
     popd
 
+### Install ruby-aliases
+
+    mkdir -p /usr/local/rbenv/plugins
+      git clone git://github.com/tpope/rbenv-aliases.git \
+      /usr/local/rbenv/plugins/rbenv-aliases
+    rbenv alias --auto
+
+
 ### install Ruby 2.1.1
 
     rbenv install 2.1.1
