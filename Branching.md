@@ -1,3 +1,5 @@
+[If you are not familiar with git, have a look at http://git-scm.com/book]
+
 1) According to our branching model, there must be three development branches:
 * **master** for the release version of the code
 * **staging** for verifying the stability of the future release, generally considered stable
