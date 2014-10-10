@@ -48,19 +48,12 @@ local version.
 - `rbenv alias --auto`
 
 ## PostgreSQL
-
-Of course you can install postgresql via the *.dmg*-based installer.
-But here we will explain how to use **homebrew** to achieve that goal.
-*(First and foremost because it makes it easier to deinstall postgresql
-or to update it.)*
-
 ```
-wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
-echo deb http://apt.postgresql.org/pub/repos/apt/ precise-pgdg main > /etc/apt/sources.list.d/pgdg.list
-apt-get update
-apt-get install -y postgresql-9.3
-sed -i 's/de_DE/en_US/' /etc/postgresql/9.3/main/postgresql.conf
-service postgresql reload
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo sh -c 'echo deb http://apt.postgresql.org/pub/repos/apt/ precise-pgdg main > /etc/apt/sources.list.d/pgdg.list'
+sudo apt-get install -y postgresql-9.3
+sudo sed -i 's/de_DE/en_US/' /etc/postgresql/9.3/main/postgresql.conf
+sudo service postgresql reload
 ```
 
 After this we should create the config directory for postgres:
