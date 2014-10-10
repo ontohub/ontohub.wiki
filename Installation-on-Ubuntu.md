@@ -27,7 +27,11 @@ $ type rbenv
 #=> "rbenv is a function"
 ````
 
-to install a ruby version use
+to install a ruby version, first install ruby-build with
+```
+git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+```
+and then use
 
 ```
 rbenv install 2.1.1p76
