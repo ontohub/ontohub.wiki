@@ -1,4 +1,4 @@
-# [UNFINISHED] Install an ontohub instance
+# Install an ontohub instance
 
 This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.com/start-download?distro=server&bits=64&release=latest) installation. Unless stated otherwise, the shell commands have to be executed as root. Make sure your filesystem supports ACLs.
 
