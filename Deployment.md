@@ -351,3 +351,7 @@ Now create an admin user:
 Checkout the ontohub.org branch in your local ontohub git repository clone, then execute:
 
     cap production deploy
+
+## More Configuration Information 
+
+For more information about our serversetup you can look at the [[Configuration]] wiki page.
