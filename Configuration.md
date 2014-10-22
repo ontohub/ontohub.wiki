@@ -1,13 +1,11 @@
 # Serverside
 
-We have 3 Server.
+We have 3 servers:
+* ontohub.org: stable system.
+* staging.ontohub.org: represents the development state on staging so there are more new features than on ontohub.org. Should be stable, but may still contain bugs.
+* develop.ontohub.org: On this we test our feature branches. May be broken due unreviewed code or conflicts between branches
 
-ontohub.org is according to the branch ontohub.org. It is our most stable system.
-
-The second server is staging.ontohub.org. It is the representation of the branch with the same name.
-This represents the development state on staging so there are more new features than on ontohub.org but maybe with more bugs.
-
-develop.ontohub.org is the 3rd server. On this we test our feature branches in on a webserver. The state is according to the branch of the same name. There you get the newest features first and but because we are testing some features there might be more bugs on this server than on the other 2.
+The configuration of each server is maintained in a branch with the domain name of the server. For deploymant, you just need to check out this branch. The configuration files shown below (except for crontabs) are automatically set up by this step. Hence, the files below have only informative purpose.
 
 ## Crontabs
 
