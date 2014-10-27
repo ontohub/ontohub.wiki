@@ -34,7 +34,7 @@ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-bu
 and then use
 
 ```
-rbenv install 2.1.1p76
+rbenv install 2.1.3p242
 ```
 ### rbenv aliases
 
@@ -54,6 +54,15 @@ sudo sh -c 'echo deb http://apt.postgresql.org/pub/repos/apt/ precise-pgdg main 
 sudo apt-get install -y postgresql-9.3
 sudo sed -i 's/de_DE/en_US/' /etc/postgresql/9.3/main/postgresql.conf
 sudo service postgresql reload
+```
+
+Next, we should allow the connection to the database with the postgres user. Edit the `/etc/postgresql/9.3/main/pg_hba.conf` as super user. Somewhere on the bottom there is the line
+```
+local   all             postgres                                peer
+```
+change it to
+```
+local   all             postgres                                trust
 ```
 
 After this we should create the config directory for postgres:
