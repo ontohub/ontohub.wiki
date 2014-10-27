@@ -2,7 +2,7 @@
 
   * [[Requirements, Plans and Decisions]]
   * [[Productive Deployment]]
-  * [[Productive Configuration]]
+  * [[Our Productive Configuration]]
   * [[Developer Installation on Ubuntu]] 
   * [[Developer Installation on Mac OS X Lion and up]]
 
