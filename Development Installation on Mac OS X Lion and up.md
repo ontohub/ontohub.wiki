@@ -137,8 +137,7 @@ brew tap 0robustus1/hets
 brew install hets --with-wrapper
 ```
 
-If there is a new dmg released you can update hets through the homebrew process (`brew upgrade`), until
-then you can fetch the latest nightly build with `hets-update`.
+If there is a new version released you can update hets through the homebrew process (`brew upgrade`).
 
 ## setup
 
