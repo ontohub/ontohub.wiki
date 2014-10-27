@@ -65,7 +65,6 @@ _**Because we are using god this installation guide only works on Ubuntu.**_
 
 ### Users
 
-    useradd -G rvm -s /bin/bash -m ontohub
     useradd -g ontohub -s /bin/sh -d /srv/http/ontohub/shared/data/git_user git
 
 ### Basic database setup
