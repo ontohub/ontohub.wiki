@@ -1,10 +1,10 @@
 # Users and Admins of an Ontohub instance
 
   * [[Requirements, Plans and Decisions]]
-  * [[Deployment]]
-  * [[Configuration]]
-  * [[Installation on Ubuntu]] 
-  * [[Installation on Mac OS X Lion and up]]
+  * [[Productive Deployment]]
+  * [[Productive Configuration]]
+  * [[Developer Installation on Ubuntu]] 
+  * [[Developer Installation on Mac OS X Lion and up]]
 
 
 # Developer centric
