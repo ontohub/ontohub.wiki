@@ -128,14 +128,13 @@ it and drag the Hets file (actually the Hets.app directory) into your Applicatio
 **Important:** As of January 30th 2014 the hets builds provided by the Uni Bremen homepage
 will **only** work with Mac OS X Mavericks (10.9) and up.
 
-Furthermore, we now have a homebrew package for hets (which is currently based on the same dmg-file and
-nightly builds).
+Furthermore, we now have a homebrew package for hets, which will build hets from scratch.
 
 We can install it like this:
 
 ```
 brew tap 0robustus1/hets
-brew install hets --with-nightly
+brew install hets --with-wrapper
 ```
 
 If there is a new dmg released you can update hets through the homebrew process (`brew upgrade`), until
