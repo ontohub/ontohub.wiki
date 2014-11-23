@@ -353,4 +353,4 @@ Checkout the ontohub.org branch in your local ontohub git repository clone, then
 
 ## More Configuration Information 
 
-For more information about our serversetup you can look at the [[Configuration]] wiki page.
+For more information about our serversetup you can look at the [[Our productive configuration]] wiki page.
