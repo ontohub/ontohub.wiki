@@ -1,6 +1,6 @@
 # Install an ontohub instance
 
-This guide assumes a fresh and updated [Ubuntu 13.10 Server](http://www.ubuntu.com/start-download?distro=server&bits=64&release=latest) installation. Unless stated otherwise, the shell commandselast have to be executed as root. Make sure your filesystem supports ACLs.
+This guide assumes a fresh and updated [Ubuntu 13.10 Server]ekastu(http://www.ubuntu.com/start-download?distro=server&bits=64&release=latest) installation. Unless stated otherwise, the shell commandselast have to be executed as root. Make sure your filesystem supports ACLs.
 
 _**Because we are using god this installation guide only works on Ubuntu.**_
 
@@ -310,11 +310,11 @@ If there's a new version on http://www.elasticsearch.org/download/, just replace
     sudo dpkg -i elasticsearch-1.4.1.deb
     sudo service elasticsearch start
 
-Now, when you do
+If you want to test it, you can do 
 
     curl http://localhost:9200
 
-you should get an elasticsearch cluster.
+and you should get an elasticsearch cluster.
 Now you have to import the ontology model, as ontohub user in /srv/http/ontohub/current do
 
     RAILS_ENV=production bundle exec rake environment elasticsearch:import:model CLASS=Ontology
@@ -347,11 +347,6 @@ Now create an admin user:
 
     run rake generate:metadata
 	run rake import:logicgraph
-
-## Guide TODOs
-
-* Branching the own instance configuration from master currently is a problem, because our hets version validation changed and the Ubuntu package already uses the new format. This should be solved by the next release.
-* It is not clear, if SOLR already runs as expected after this guide.
 
 # [For Developers] Deploy current code to ontohub.org
 
