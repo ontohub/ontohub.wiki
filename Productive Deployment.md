@@ -302,6 +302,8 @@ Start the git daemon:
 
 ### Installing Elasticsearch
     
+If there's a new version on http://www.elasticsearch.org/download/, just replace the version number.
+
     sudo apt-get update
     sudo apt-get install openjdk-7-jre-headless -y
     wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.4.1.deb
