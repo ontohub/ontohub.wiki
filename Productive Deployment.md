@@ -300,16 +300,19 @@ Start the git daemon:
 
     service git-daemon start
 
-### Tomcat with Solr
+### Installing Elasticsearch
     
-    cd /root
-    version=4.7.0
-    wget http://apache.openmirror.de/lucene/solr/$version/solr-$version.tgz
-    tar xzf solr-$version.tgz
-    cp solr-$version/dist/solr-solrj-$version.jar /var/lib/tomcat7/webapps/solr.war
-    ln -s /srv/http/ontohub/current/solr/conf /var/lib/tomcat7/webapps/solr/
+    sudo apt-get update
+    sudo apt-get install openjdk-7-jre-headless -y (schon installiert)
+    wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.4.1.deb
+    sudo dpkg -i elasticsearch-1.4.1.deb
+    sudo service elasticsearch start
 
-The war package should be automatically loaded.
+Now, when you do
+    curl http://localhost:9200
+you should get an elasticsearch cluster.
+Now you have to import the ontology model. As ontohub user in /srv/http/ontohub/current do
+    RAILS_ENV=production bundle exec rake environment elasticsearch:import:model CLASS=Ontology
 
 ### Ontohub itself
 
