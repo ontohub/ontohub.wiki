@@ -5,6 +5,7 @@
   * [[Our Productive Configuration]]
   * [[Developer Installation on Ubuntu]] 
   * [[Developer Installation on Mac OS X Lion and up]]
+  * [[Backup and Restore of Ontohub Data]]
 
 
 # Developer centric
