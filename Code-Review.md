@@ -1,5 +1,7 @@
 [If you are not familiar with git, have a look at http://git-scm.com/book]
 
+[For our ruby style guidelines, see https://github.com/ontohub/ruby-style-guide]
+
 ## Codereview guideline
 
 This is just intended as a guideline for code reviews (during pull-request).
