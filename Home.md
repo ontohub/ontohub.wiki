@@ -1,11 +1,11 @@
 # Users and Admins of an Ontohub instance
 
   * [[Requirements, Plans and Decisions]]
-  * [[Productive Deployment]]
-  * [[Our Productive Configuration]]
-  * [[Developer Installation on Ubuntu]] 
-  * [[Developer Installation on Mac OS X Lion and up]]
-  * [[Backup and Restore of Ontohub Data]]
+  * [Productive Deployment](https://github.com/ontohub/ontohub/blob/staging/doc/productive_deployment.md)
+  * [Our Productive Configuration](https://github.com/ontohub/ontohub/blob/staging/doc/our_productive_configuration.md)
+  * [Developer Installation on Ubuntu](https://github.com/ontohub/ontohub/blob/staging/doc/developer_installation_on_ubuntu.md)
+  * [Developer Installation on Mac OS X Lion and up](https://github.com/ontohub/ontohub/blob/staging/doc/developer_installation_on_mac_os_x_lion_and_up.md)
+  * [Backup and Restore of Ontohub Data](https://github.com/ontohub/ontohub/blob/staging/doc/backup_and_restore_of_ontohub_data.md)
 
 
 # Developer centric
@@ -14,9 +14,9 @@ These links will help (new and existing) developers
 of ontohub to gain more understanding of complex code segments:
 
   * **Code-specific views and documentation**
-     * [[Code-View on importing Ontologies]]
-  * [[Documentation for most important gems]]
-  * [[SSH/git]]
+     * [Code-View on importing Ontologies](https://github.com/ontohub/ontohub/blob/staging/doc/code_view_on_importing_ontologies.md)
+  * [Documentation for most important gems](https://github.com/ontohub/ontohub/blob/staging/doc/most_important_gems.md)
+  * [SSH/git](https://github.com/ontohub/ontohub/blob/staging/doc/ssh_git.md)
 
 ## Workflows
 
