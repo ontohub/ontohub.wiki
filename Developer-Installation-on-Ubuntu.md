@@ -1,0 +1,1 @@
+This document has moved to https://github.com/ontohub/ontohub/blob/staging/doc/developer_installation_on_ubuntu.md
