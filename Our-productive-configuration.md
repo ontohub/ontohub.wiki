@@ -1,0 +1,1 @@
+This document has moved to https://github.com/ontohub/ontohub/blob/staging/doc/our_productive_configuration.md
