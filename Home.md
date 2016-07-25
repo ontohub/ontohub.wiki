@@ -17,7 +17,7 @@ of ontohub to gain more understanding of complex code segments:
      * [Code-View on importing Ontologies](https://github.com/ontohub/ontohub/blob/staging/doc/code_view_on_importing_ontologies.md)
   * [Documentation for most important gems](https://github.com/ontohub/ontohub/blob/staging/doc/most_important_gems.md)
   * [SSH/git](https://github.com/ontohub/ontohub/blob/staging/doc/ssh_git.md)
-  * [[Special-Treatment-of-develop.ontohub.org]]
+  * [[Special Treatment of develop.ontohub.org]]
 
 ## Workflows
 
