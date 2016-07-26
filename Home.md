@@ -18,6 +18,7 @@ of ontohub to gain more understanding of complex code segments:
   * [Documentation for most important gems](https://github.com/ontohub/ontohub/blob/staging/doc/most_important_gems.md)
   * [SSH/git](https://github.com/ontohub/ontohub/blob/staging/doc/ssh_git.md)
   * [[Special Treatment of develop.ontohub.org]]
+  * [List of Monkey Patches](https://github.com/ontohub/ontohub/blob/staging/doc/list_of_monkey_patches.md)
 
 ## Workflows
 
